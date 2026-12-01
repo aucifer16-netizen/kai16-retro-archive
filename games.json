@@ -985,8 +985,12 @@
       "aconcagua-facebook-5.jpg"
     ],
     "postText": " ACONCAGUA — อากองกากัว ฉบับภาษาไทย พร้อมเสียงไทย\nเกมผจญภัยบน PlayStation ที่เล่าเรื่องกลุ่มผู้รอดชีวิตจากเครื่องบินตกบนภูเขาหิมะ เราต้องสลับควบคุมตัวละคร สำรวจพื้นที่ หาไอเท็ม และใช้ความสามารถของแต่ละคนช่วยกันแก้ปริศนาเพื่อเอาชีวิตรอด ท่ามกลางเหตุการณ์ที่มีเบื้องหลังมากกว่าอุบัติเหตุธรรมดา…\n แพตช์นี้แปลบทสนทนา เมนู ไอเท็ม และเอกสารเป็นภาษาไทย พร้อมตัวเลือก เสียงต้นฉบับ หรือเสียงไทย 813 ช่วง โดยช่วงที่ยังไม่ผ่านการตรวจจะคงเสียงต้นฉบับไว้\n## 24 ตุลาคม 2026 — Version 8 Dialogue Font Fix (แก้ข้อความแตกในรุ่น 6–7)\n- แก้ข้อผิดพลาดที่ทำให้ข้อความบทสนทนาไทยแตกเป็นจุดและเส้นจนอ่านไม่ออก\n- สาเหตุคือส่วนขยายตัววาดฟอนต์ที่เพิ่มในรุ่น 6 อยู่ทับจุดเริ่มต้นฮีป เมื่อ BIOS InitHeap จัดเตรียมหน่วยความจำจึงเขียนทับคำสั่งเลือกตัวอักษร รุ่น 7 สืบทอดปัญหานี้มา\n- ย้ายจุดเริ่มต้นฮีปให้พ้นพื้นที่ฟอนต์ทั้งหมด แก้ร่วมกันทั้งสองแผ่นและทั้งตัวเลือกเสียงต้นฉบับ/เสียงไทย\n- ทำซ้ำอาการเสียจากเซฟที่ผู้ใช้ส่งมา แล้วทดสอบฉากจูเลียฉากเดียวกันหลังแก้ พบว่าข้อความไทยอ่านได้ และทดสอบกดอ่านบทสนทนาต่อแล้ว\n- ตรวจข้อมูลฟอนต์หลังบูตด้วย BIOS SCPH1001 จริงและเข้าเกมใน PCSX ReARMed โหมด Interpreter: 31 ภาพหน่วยความจำไม่พบฟอนต์ถูกเขียนทับ\n- ตรวจตัวอักษรครบ 3,741 คู่ และรูปแบบผู้เรียกตัววาดทั้ง 23 แบบ รวม 3,939 ครั้ง โดยใช้ข้อมูล RAM หลังเปิดบทสนทนาจริง\n- แต่ละ ROM เปลี่ยนเพียงหนึ่งเซกเตอร์สำหรับคำสั่งเริ่มฮีปและ EDC/ECC เสียง ซับ วิดีโอ และข้อมูลอื่นตรงกับรุ่น 7 รวมถึงเสียงซ่อม 19 ช่วง\n- อัปเดตโปรแกรมแพตช์เป็น Version 8 Dialogue Font Fix\n**สำคัญ:** ต้องปิดเกมแล้วบูต ROM รุ่น 8 ใหม่ จากนั้นโหลดเซฟจาก Memory Card เดิม ห้ามโหลด Save State รุ่น 6–7 เพราะมีสำเนา RAM และโค้ดฟอนต์ที่เสียอยู่ในนั้น รุ่น 6–7 มีปัญหานี้และควรเปลี่ยนมาใช้รุ่น 8\nรุ่นนี้ใส่เสียงซ่อมเข้าเกมแล้ว ต่างจากชุดสร้างเสียงก่อนหน้า อย่างไรก็ตาม ยังไม่ได้ฟังตรวจทุกประโยคหรือเล่นครบทุกเส้นทาง จึงยังไม่รับรองว่าเสียงไทยครบทุกบทพูดทั้งเกม\n วิธีใช้แพตช์\n1. เตรียม ROM ญี่ปุ่นต้นฉบับของตัวเอง แผ่น 1 และแผ่น 2 แบบ .bin หรือ .cue หากเป็น .7z หรือ .zip ให้แตกไฟล์ก่อน\n2. เปิดโปรแกรม AconcaguaThaiPatcher.exe\n3. เลือกไฟล์ ROM ให้ตรงกับหมายเลขแผ่น จะทำทีละแผ่นหรือทั้งสองแผ่นก็ได้\n4. เลือกเสียงต้นฉบับหรือเสียงไทย แล้วเลือกโฟลเดอร์ปลายทาง\n5. กด สร้าง ROM ภาษาไทย รอโปรแกรมตรวจและแพตช์จนเสร็จ\n6. เปิดไฟล์ .m3u ในอีมูเลเตอร์เพื่อเล่นและสลับสองแผ่น หรือเปิด .cue เพื่อเล่นทีละแผ่น\n หากย้ายไปมือถือ ต้องนำไฟล์ .bin, .cue และ .m3u ไปไว้ด้วยกัน รุ่นนี้ใช้ BIOS PS1 ปกติ ไม่ต้องใช้ BIOS ไทย ครั้งแรกให้บูตใหม่ อย่าโหลด Save State จาก ROM รุ่นก่อน\n ยังเป็นรุ่นทดลอง ไม่ได้ทดสอบจนจบทั้งเกม หากพบข้อความผิด เสียงผิด หรือเกมค้าง ฝากภาพ พร้อมชื่ออีมูเลเตอร์และจุดที่พบปัญหาไว้ได้ครับ\n ลิงก์ดาวน์โหลดแพตช์ (Decode Base64)\naHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL3F6bTN6cXVuY3hqOTE0MC9BY29uY2FndWFUaGFpUGF0Y2hlci5leGUvZmlsZQ==\nคัดลอกข้อความในช่องด้านบนไปถอดรหัสด้วย Base64 Decode แล้วเปิดลิงก์ที่ได้เพื่อดาวน์โหลดแพตช์\n แจกเฉพาะแพตช์ภาษาไทย ไม่รวม ROM หรือ BIOS\nแปล kai16&Ajped — ฟรีห้ามจำหน่าย\n เรื่องลิขสิทธิ์\nแจกเฉพาะแพตช์ ไม่รวม ROM หรือ BIOS กรุณาใช้กับสำเนาเกมต้นฉบับที่คุณมีสิทธิ์ใช้งาน ลิขสิทธิ์เกม ภาพ และเสียงต้นฉบับเป็นของเจ้าของสิทธิ์เดิม การแจกแพตช์ฟรีไม่ได้ทำให้ ROM สามารถแจกต่อได้อย่างเสรี\nเสียงไทยสร้างด้วย AI จากเสียงต้นฉบับในเกม เป็นผลงานแฟนแปล ไม่ใช่ฉบับภาษาไทยอย่างเป็นทางการ\nแปล kai16&Ajped — ฟรีห้ามจำหน่าย\nห้ามนำแพตช์หรือ ROM ที่แพตช์แล้วไปจำหน่าย\n#Aconcagua #อากองกากัว #เกมแปลไทย #PS1 #PlayStation #kai16 #Ajped",
-    "downloads": [],
-    "downloadNote": "ยังนำไฟล์บางรายการขึ้น GitHub ไม่สำเร็จ"
+    "downloads": [
+      {
+        "label": "ดาวน์โหลดแพตช์",
+        "href": "https://github.com/aucifer16-netizen/kai16-retro-archive/releases/download/thai-mod-downloads/qzm3zquncxj9140-AconcaguaThaiPatcher.exe"
+      }
+    ]
   },
   {
     "id": "ninja-warriors-again",
@@ -1614,7 +1618,12 @@
     "credit": "kai16 / AjPed",
     "postText": " แจกฟรี! Resident Evil Code: Veronica ภาษาไทย + เสียงพากย์ไทย – Dreamcast \nม็อดภาษาไทยสำหรับเกม Resident Evil Code: Veronica รุ่น USA / NTSC-U จำนวน 2 แผ่น \n แปลเมนู ไอเทม เอกสาร และข้อความในเกมเป็นภาษาไทย\n เพิ่มหน้าไตเติลและเครดิตภาษาไทย\n เพิ่มเสียงพากย์ไทยด้วย JaiTTS ใหม่ 542 คลิป \n รองรับไฟล์ต้นฉบับ .7z, .cue และ .gdi\n มีโปรแกรม Patcher สำหรับ Windows 64-bit\n แพตช์เกมทั้ง 2 แผ่นให้อัตโนมัติ\n ตรวจสอบไฟล์หลังแพตช์แล้วเรียบร้อย \n Update v0.13\n เสียงพากย์ไทยใหม่ทั้งหมด 542 คลิป\n- \n แผ่น 1: 299 คลิป\n- \n แผ่น 2: 243 คลิป\n ดาวน์โหลดแพตช์:\naHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL2dvZzRodHpiZHBubDI2Mi9SRUNWLVRoYWktUGF0Y2hlci12MC4xMy56aXAvZmlsZQ==\n(Decode Base64)\n วิธีใช้แพตช์\n1. \n ดาวน์โหลดและแตกไฟล์แพตช์\n2. \n เปิด RECV-Thai-Mod-Patcher-v0.13.exe\n3. \n เลือกเกมต้นฉบับแผ่น 1 และแผ่น 2\n4. \n เลือกโฟลเดอร์ปลายทางที่ว่าง\n5. \n อ่านและยอมรับเงื่อนไข จากนั้นกดติดตั้ง\n6. \n เมื่อติดตั้งเสร็จ ให้เปิดไฟล์ Disc 1/disc.gdi ด้วยอีมูเลเตอร์ Dreamcast ที่รองรับ GDI\n หมายเหตุ\n- \n รองรับเฉพาะรุ่น USA / NTSC-U\n- \n ไม่รองรับรุ่น PAL, Japan, Code: Veronica X หรือ CDI\n- \n ต้องใช้เกมต้นฉบับที่มีสิทธิ์ใช้งาน\n- \n ควรมีพื้นที่ว่างอย่างน้อย 10 GB\n- \n เป็นม็อดทดสอบ ยังไม่ได้เล่นยืนยันตั้งแต่ต้นจนจบ\n- \n เสียงบางช่วงยังคงใช้เสียงต้นฉบับ\n- \n โปรแกรมจะสร้างไฟล์ใหม่ ไม่เขียนทับต้นฉบับ\n- \n ไม่มีอิมเมจเกมต้นฉบับรวมมาให้\n- \n แจกฟรี ห้ามจำหน่ายหรือขายต่อ\n- \n แชร์ต่อได้ กรุณาให้เครดิตผู้จัดทำ\nลิขสิทธิ์ Resident Evil, Code: Veronica, เกม และทรัพย์สินที่เกี่ยวข้อง เป็นของ CAPCOM \nม็อดนี้เป็น Fan Translation / Fan Mod จัดทำขึ้นเพื่อการศึกษา การอนุรักษ์เกมเก่า และความบันเทิงของแฟนเกมเท่านั้น \n Hack & แปล by kai16 — ฟรี ห้ามจำหน่าย \n#ResidentEvil #ResidentEvilCodeVeronica #CodeVeronica #Dreamcast #แปลไทย #พากย์ไทย #FanTranslation #FanMadeMod #HackAndMod #HackByKai16",
     "source": "https://www.facebook.com/permalink.php?story_fbid=pfbid02qHb9RqiXDjJcXShoWfSdgb5mfKVZ1Kw9WS1LmBsGNy91H8ZW2otyJCap5qbeauXBl&id=61593778466354",
-    "downloads": [],
+    "downloads": [
+      {
+        "label": "ดาวน์โหลดแพตช์",
+        "href": "https://github.com/aucifer16-netizen/kai16-retro-archive/releases/download/thai-mod-downloads/gog4htzbdpnl262-RECV-Thai-Patcher-v0.13.zip"
+      }
+    ],
     "relatedPosts": [
       {
         "label": "โพสต์แพตช์ Resident Evil Code: Veronica ก่อนหน้า",
@@ -1627,8 +1636,7 @@
           "facebook-import/75a2b98f2ba74d54.jpg"
         ]
       }
-    ],
-    "downloadNote": "ยังนำไฟล์บางรายการขึ้น GitHub ไม่สำเร็จ"
+    ]
   },
   {
     "id": "dragon-ball-z-3-thai",
@@ -1678,7 +1686,16 @@
     "credit": "kai16 / AjPed",
     "postText": " แจกฟรี! Metal Gear Solid Integral ภาษาไทย v1.2 \n ตอนนี้รองรับ Disc 1,Disc2\n พากย์เสียงไทย + ซับไทย\n Hack & Translate by kai16\n ดาวน์โหลดแพตช์:\naHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL3JqNXJ2cWs2cHlicXVreC9NR1MtSW50ZWdyYWwtVGhhaS1QYXRjaC12MS4yLXJlbGVhc2UuemlwL2ZpbGU=\n(Search Decode Base64)\n วิธีใช้แพตช์\n1. \n ดาวน์โหลดและแตกไฟล์แพตช์ (รองรับ Windows PC เท่านั้น)\n2. \n เตรียมไฟล์เกม Metal Gear Solid Integral Disc 1และ Disc2 ต้นฉบับที่ได้มาอย่างถูกต้อง\n3. \n เปิดโปรแกรมแพตช์ เลือกไฟล์เกมต้นฉบับ แล้วกด Apply Patch\n4. \n เปิดไฟล์ .cue ที่ได้ด้วย DuckStation หรือโปรแกรมจำลอง PS1\n5. \n ตั้งค่าภาษาในเกมเป็น English เพื่อใช้งานข้อความและเสียงภาษาไทย\n ลิขสิทธิ์เกม Metal Gear Solid, Konami และทรัพย์สินที่เกี่ยวข้อง เป็นของเจ้าของลิขสิทธิ์เดิมทั้งหมด แพตช์นี้จัดทำโดยแฟนเกมเพื่อการศึกษาและความบันเทิงเท่านั้น\n แจกฟรี ห้ามจำหน่าย ห้ามขายต่อ หรือรวมกับสินค้าเชิงพาณิชย์\n แชร์ต่อได้ กรุณาให้เครดิต: Hack & Translate by kai16\n#MetalGearSolid #MetalGearSolidIntegral #MetalGearSolidภาษาไทย #MGSไทย #ThaiTranslation #PS1 #FanMadePatch #HackAndMod #HackByKai16",
     "source": "https://www.facebook.com/permalink.php?story_fbid=pfbid022mLQUXUozcsEiuNTryfR7d1fzC9vbY8do69c95oN6d5nEkEN6ZdDWYm6vfur53Hbl&id=61593778466354",
-    "downloads": [],
+    "downloads": [
+      {
+        "label": "ดาวน์โหลดแพตช์",
+        "href": "https://github.com/aucifer16-netizen/kai16-retro-archive/releases/download/thai-mod-downloads/rj5rvqk6pybqukx-MGS-Integral-Thai-Patch-v1.2-release.zip"
+      },
+      {
+        "label": "ดาวน์โหลดแพตช์จากโพสต์ก่อนหน้า",
+        "href": "https://github.com/aucifer16-netizen/kai16-retro-archive/releases/download/thai-mod-downloads/00y2zwhtz9v0l7r-MGS-Integral-Thai-Patch-v1.0.zip"
+      }
+    ],
     "relatedPosts": [
       {
         "label": "โพสต์แพตช์ Metal Gear Solid Integral แผ่น 1",
@@ -1690,8 +1707,7 @@
           "facebook-import/c61e9f9db4f4b295.jpg"
         ]
       }
-    ],
-    "downloadNote": "ยังนำไฟล์บางรายการขึ้น GitHub ไม่สำเร็จ"
+    ]
   },
   {
     "id": "warera-mitsurin-guide",
@@ -1745,8 +1761,12 @@
     "credit": "kai16 / AjPed",
     "postText": "แจกแพตช์ภาษาไทย Resident Evil 1 PS1 ฟรี\nHack & แปล by Kai16 v1.0\nแปลข้อความในเกมเป็นภาษาไทย\nปรับฟอนต์และการแสดงผลภาษาไทย\nแปลเมนู เอกสาร และข้อความสำคัญ\nปรับเสียงไทยและข้อความก่อนเข้าเกม\nใช้งานผ่านไฟล์ CUE/BIN ต้นฉบับ\nคำเตือน: ต้องมีเกม Resident Evil 1 PS1 ต้นฉบับอย่างถูกต้องตามกฎหมาย แพตช์นี้แจกฟรี ห้ามจำหน่าย และห้ามแจกจ่ายไฟล์เกมต้นฉบับหรือไฟล์เกมที่แพตช์แล้ว\nดาวน์โหลด Patch ได้ที่: Link โหลด\naHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlLzBhdHh0dWpqcDg2aWJpNi9SZTFQYXRoLnppcC9maWxl\n(Decode Base64)\n#ResidentEvil #ResidentEvil1 #PS1 #ภาษาไทย #HackAndTranslate #Kai16",
     "source": "https://www.facebook.com/permalink.php?story_fbid=pfbid028MFbse2MY7cwK7QDfvxtqQJ27GRJbDcQXWZQEvmRroAmUAZRj6LJfMzX2DK9AtH9l&id=61593778466354",
-    "downloads": [],
-    "downloadNote": "ยังนำไฟล์บางรายการขึ้น GitHub ไม่สำเร็จ"
+    "downloads": [
+      {
+        "label": "ดาวน์โหลดแพตช์",
+        "href": "https://github.com/aucifer16-netizen/kai16-retro-archive/releases/download/thai-mod-downloads/0atxtujjp86ibi6-Re1Path.zip"
+      }
+    ]
   },
   {
     "id": "parasite-eve-thai",
@@ -1773,9 +1793,12 @@
       {
         "label": "ดาวน์โหลดแพตช์",
         "href": "https://github.com/aucifer16-netizen/kai16-retro-archive/releases/download/thai-mod-downloads/m7cl07qfhdrn0gz-pe1_thai_patcher_v1.3.zip"
+      },
+      {
+        "label": "ดาวน์โหลดแพตช์แผ่น 2",
+        "href": "https://github.com/aucifer16-netizen/kai16-retro-archive/releases/download/thai-mod-downloads/3oiecf44m0mm179-pe1_disc2_thai_patcher_v1.1.zip"
       }
-    ],
-    "downloadNote": "ยังนำไฟล์บางรายการขึ้น GitHub ไม่สำเร็จ"
+    ]
   },
   {
     "id": "wild-arms-thai",
@@ -1801,8 +1824,12 @@
     "credit": "kai16 / AjPed",
     "postText": " แจกฟรี Wild Arms ภาษาไทย by kai16 — Version 1.2\nอัพเดท 21/8/2026\nแพตช์ภาษาไทยสำหรับ Wild Arms เวอร์ชันยุโรป English\nSerial: SCES-00321 \n รายละเอียด\nแปลข้อความภายในเกมเป็นภาษาไทย\nฟอนต์ไทย Pixel สำหรับเกม\nเมนูและข้อความในเกมรองรับภาษาไทย\nมีข้อความเครดิต Hack & mod by kai16\nใช้งานผ่านโปรแกรม GUI Patcher\nโปรแกรมตรวจสอบไฟล์เกมต้นฉบับก่อน Patch\nสร้างไฟล์เกมใหม่โดยไม่แก้ไฟล์ต้นฉบับ\n วิธีใช้งาน\nดาวน์โหลด GUI Patcher\nเตรียมไฟล์เกม Wild Arms เวอร์ชันยุโรปของตนเอง\nเปิดโปรแกรม WildArms_Thai_Patcher_v1.1.exe\nเลือกไฟล์ BIN ต้นฉบับ\nกดปุ่ม PATCH เกม\nเปิดไฟล์ CUE ที่โปรแกรมสร้างขึ้นด้วย Emulator\n คำเตือนลิขสิทธิ์\nWild Arms และทรัพย์สินทั้งหมดเป็นของเจ้าของลิขสิทธิ์\nโปรเจกต์นี้เป็นงานแฟนเมดเพื่อการศึกษาและใช้งานส่วนตัวเท่านั้น\nฟรี — ห้ามจำหน่าย\nห้ามนำไปใช้เชิงพาณิชย์\nไม่แจกไฟล์เกมต้นฉบับ ผู้ใช้งานต้องมีไฟล์เกมของตนเอง\nจัดทำโดย: kai16\nHack & mod by kai16\nVersion 1.2\nอัพเดท 21/8/2026\nแก้ bug eventค้าง ระบบsave/load\nดาวน์โหลดแพตช์:\naHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL2R4aWRqODdvY3F0bXV4dS9XaWxkQXJtc19UaGFpX1BhdGNoZXJfdjEuMi56aXAvZmlsZQ==\n(Decode base64)\n#WildArms\n#WildArmsภาษาไทย\n#WildArmsThai\n#ThaiTranslation\n#ThaiFanTranslation\n#PS1\n#PlayStation1\n#GameTranslation\n#FanMadePatch\n#HackAndMod\n#HackByKai16\n#แปลไทยbykai16",
     "source": "https://www.facebook.com/permalink.php?story_fbid=pfbid02cMryum6ooXSyX6txiQohCVRBEuWRf9hh1J1oGg8dXyNacf2k5VDCfa2ZgihhDrbHl&id=61593778466354",
-    "downloads": [],
-    "downloadNote": "ยังนำไฟล์บางรายการขึ้น GitHub ไม่สำเร็จ"
+    "downloads": [
+      {
+        "label": "ดาวน์โหลดแพตช์",
+        "href": "https://github.com/aucifer16-netizen/kai16-retro-archive/releases/download/thai-mod-downloads/dxidj87ocqtmuxu-WildArms_Thai_Patcher_v1.2.zip"
+      }
+    ]
   },
   {
     "id": "ff-tactics-advance-thai",
@@ -1825,8 +1852,12 @@
     "credit": "kai16 / AjPed",
     "postText": " แจกฟรี! FFTA ภาษาไทย Version 1.0 \nFinal Fantasy Tactics Advance เวอร์ชันภาษาไทยสำหรับ Game Boy Advance\n Hack & แปล โดย kai16\n แจกฟรี ห้ามจำหน่าย\nจุดเด่น:\n รองรับฟอนต์ไทย สระและวรรณยุกต์\n แปลเมนู ชื่อไอเทม ภารกิจ และข้อความจำนวนมาก\n เพิ่มภาษาไทยในบทสนทนาช่วงเปิดเกม\n มีโปรแกรมติดตั้งแพตช์แบบ GUI ใช้งานง่าย\n ตรวจสอบ ROM ด้วย MD5 และ CRC32 อัตโนมัติ\n ไม่เขียนทับ ROM ต้นฉบับ\n ภายในไฟล์แจกไม่มี ROM เกมฉบับเต็ม\nวิธีติดตั้ง:\nเตรียม ROM Final Fantasy Tactics Advance USA ที่ตนเองเป็นเจ้าของ\nเปิด FFTA_Thai_Patcher_v1.0.exe\nเลือก ROM ต้นฉบับ\nรอโปรแกรมตรวจสอบ ROM\nกด “สร้าง ROM ภาษาไทย”\nนำไฟล์ที่ได้ไปเปิดด้วย mGBA หรือเครื่องที่รองรับ\nROM ที่รองรับ:\nRegion: USA\nGame Code: AFXE\nMD5: cd99cdde3d45554c1b36fbeb8863b7bd\nCRC32: 5645E56C\n ดาวน์โหลด: Patch ที่\nดาวน์โหลด: Patch  2.2 ที่\naHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9mb2xkZXIvZ2s0Z3l6OWI2Yzlyd3lrLHA0Z2IzdzdrcXI2NG85OS9zaGFyZWQ=\n(Base64 decode)\n หมายเหตุ\nห้ามอัปโหลดหรือแจก ROM เกมฉบับเต็ม โปรดแจกเฉพาะตัวติดตั้ง .exe หรือแพตช์ .bps เท่านั้น\nเกมและเครื่องหมายการค้าเป็นสิทธิ์ของเจ้าของลิขสิทธิ์ โครงการนี้เป็นงานแฟนเมด ไม่แสวงหากำไร และไม่ได้รับการรับรองจาก Square Enix/Nintendo\n#FFTA #FinalFantasyTacticsAdvance #ภาษาไทย #แปลเกม #ROMHacking #GameBoyAdvance #GBA #kai16",
     "source": "https://www.facebook.com/permalink.php?story_fbid=pfbid0q7789cAKXhcPgeqw4njptqJ2vacv4M5kw5w1BTehoaDtzM9xPdjGcVktPyXb4ePtl&id=61593778466354",
-    "downloads": [],
-    "downloadNote": "ยังนำไฟล์บางรายการขึ้น GitHub ไม่สำเร็จ"
+    "downloads": [
+      {
+        "label": "ดาวน์โหลดแพตช์",
+        "href": "https://github.com/aucifer16-netizen/kai16-retro-archive/releases/download/thai-mod-downloads/p4gb3w7kqr64o99-FFT_TH_v22.zip"
+      }
+    ]
   },
   {
     "id": "dragon-quest-viii-thai",
@@ -1848,8 +1879,12 @@
     "credit": "kai16 / AjPed",
     "postText": "แจกฟรี Patch ภาษาไทย สำหรับ Dragon Quest VIII (Nintendo 3DS) \n version 3.0 update 17/7/26\n-ใส่เสียงพากษทั้งเกม เสร็จแล้ว ครับ (เลือกได้อยากได้เสียงปกติหรือเสียงไทย ai)\n-แก้ bug การแสดงผล สระ ไม้วรรณยุก มองเห็นแล้ว และแก้ไขการแปลใหม่\nสำหรับผู้ที่สนใจเล่น Dragon Quest VIII ฉบับภาษาไทย สามารถดาวน์โหลดตัว Patch ได้จากข้อมูลด้านล่างครับ\n ดาวน์โหลด Patch ภาษาไทย version 3.0 update 17/7/26 (รองรับเสียงไทย)\naHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL2x1NzF5em1vMm42ZDZmMi9EUThfVGhhaV9QYXRjaGVyX2thaTE2X3YzLjAuZXhlLnppcC9maWxl mod เสียงไทย ครับ ทำเสร็จ แจก\n ให้นำข้อความด้านบนไป Decode ด้วย Base64 เพื่อรับลิงก์ดาวน์โหลด\n วิธีใช้งาน Patch\nการ Patch จะต้องทำผ่าน เครื่อง PC โดยเตรียมไฟล์ดังนี้\nไฟล์ ROM เกม Dragon Quest VIII ต้นฉบับ\nโปรแกรม Patch ภาษาไทย ที่ดาวน์โหลดจากลิงก์ด้านบน\nจากนั้นเปิดโปรแกรม Patch บน PC แล้วเลือกไฟล์ ROM เกมต้นฉบับ เมื่อดำเนินการ Patch เสร็จเรียบร้อย จะได้ ไฟล์เกม Dragon Quest VIII ที่รองรับภาษาไทย พร้อมนำไปใช้งานต่อบนเครื่องหรือระบบที่รองรับ\n แนะนำให้สำรองไฟล์ ROM ต้นฉบับไว้ก่อนทำการ Patch ทุกครั้ง\n ข้อกำหนดการใช้งาน\n แจกฟรี ห้ามจำหน่าย\n แจกเฉพาะ ตัว Patch ภาษาไทยเท่านั้น ไม่มีไฟล์ ROM เกมต้นฉบับ\n ห้ามนำ Patch ไปจำหน่ายหรือใช้ในเชิงพาณิชย์\n ไม่สนับสนุนการละเมิดลิขสิทธิ์ ผู้ใช้งานควรมีเกมต้นฉบับอย่างถูกต้อง\nแฮค & แปล: kai16 \n ขอให้สนุกกับ Dragon Quest VIII ภาษาไทย ครับ",
     "source": "https://www.facebook.com/permalink.php?story_fbid=pfbid025KKFcNnXmr3R6rkDsRDYT24a199AmbZfEvWuhTqy5M6BGrDkZmxRaJ3ZF86fJXbDl&id=61593778466354",
-    "downloads": [],
-    "downloadNote": "ยังนำไฟล์บางรายการขึ้น GitHub ไม่สำเร็จ"
+    "downloads": [
+      {
+        "label": "ดาวน์โหลดแพตช์",
+        "href": "https://github.com/aucifer16-netizen/kai16-retro-archive/releases/download/thai-mod-downloads/lu71yzmo2n6d6f2-DQ8_Thai_Patcher_kai16_v3.0.exe.zip"
+      }
+    ]
   },
   {
     "id": "pokemon-emerald-thai",
@@ -1871,8 +1906,12 @@
     "credit": "kai16 / AjPed",
     "postText": " แจกฟรี Patch ภาษาไทยสำหรับ Pokémon Emerald (GBA) \nสำหรับผู้ที่สนใจ สามารถดาวน์โหลดไฟล์ Patch ได้จากลิงก์ด้านล่าง\naHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL2drNGd5ejliNmM5cnd5ay9Qb2tlbW9uX0VtZXJhbGRfVGhhaV9rYWkxNi56aXAvZmlsZQ==\n วิธีดาวน์โหลด: ให้นำข้อความด้านบนไปถอดรหัสด้วย Base64 Decode\n ข้อมูลสำคัญ\nใช้กับ Pokémon Emerald เวอร์ชัน US (GBA)\nแจกเฉพาะ ไฟล์ Patch เท่านั้น ไม่รวมไฟล์ ROM ต้นฉบับ\nจัดทำขึ้นเพื่อแจกฟรีสำหรับการศึกษาและใช้งานส่วนบุคคล\nห้ามนำไปจำหน่ายหรือใช้ในเชิงพาณิชย์\nไม่สนับสนุนการละเมิดลิขสิทธิ์ ผู้ใช้งานควรมีตัวเกมต้นฉบับอย่างถูกต้องตามกฎหมาย\nขอให้สนุกกับ Pokémon Emerald ภาษาไทยครับ",
     "source": "https://www.facebook.com/permalink.php?story_fbid=pfbid024CfPZALrLdu1GdUMNwfPsQqLpUJebvgcx67hyAh41aSmWtrXYz2ks89qFRpZwhvml&id=61593778466354",
-    "downloads": [],
-    "downloadNote": "ยังนำไฟล์บางรายการขึ้น GitHub ไม่สำเร็จ"
+    "downloads": [
+      {
+        "label": "ดาวน์โหลดแพตช์",
+        "href": "https://github.com/aucifer16-netizen/kai16-retro-archive/releases/download/thai-mod-downloads/gk4gyz9b6c9rwyk-Pokemon_Emerald_Thai_kai16.zip"
+      }
+    ]
   },
   {
     "id": "chrono-trigger-thai",
@@ -1917,7 +1956,11 @@
     "credit": "kai16 / AjPed",
     "postText": " แจกฟรี! แพตช์ภาษาไทยเกม Captain Tsubasa J: Get in the Tomorrow สำหรับ PS1\nเกมได้รับการแปลเป็นภาษาไทยเกือบ 80% พร้อมเพิ่มเสียงพากย์ไทย ช่วยให้เข้าใจเนื้อเรื่อง เมนู และการเล่นได้ง่ายขึ้น\n ดาวน์โหลดได้ที่\naHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL2R5M3VueTNlNjk3OHBpaS9DYXB0YWluX1RzdWJhc2FfSl9UaGFpX1BhdGNoZXJfYnlfa2FpMTZfdjEuMC56aXAvZmlsZQ==\n[Decode base64]\nวิธีติดตั้ง\nแตกไฟล์ ZIP ที่ดาวน์โหลดมา\nเปิด Captain_Tsubasa_J_Thai_Patcher_by_kai16.exe\nเลือกไฟล์เกมต้นฉบับนามสกุล .bin\nทำเครื่องหมายยอมรับคำเตือนเรื่องลิขสิทธิ์\nกด “เริ่มสร้างไฟล์ภาษาไทย”\nรอจนโปรแกรมสร้างไฟล์ .bin และ .cue เสร็จ\nเปิดไฟล์ .cue ด้วยโปรแกรมจำลอง PS1 หรือนำไปใช้งานกับเครื่องตามวิธีที่รองรับ\nไฟล์ต้นฉบับที่รองรับ\nขนาด: 642,994,464 ไบต์\nSHA-256: 7D63F88FD9090BEA0B3EED4AB66D211786A80EDBC7A7EEAA7D257631D886136C\n คำเตือน\nผู้ใช้งานต้องมีแผ่นหรือไฟล์เกมต้นฉบับอย่างถูกกฎหมาย\nตัวแพตช์ไม่มีไฟล์เกมหรือ ROM รวมอยู่\nเป็นแฟนแพตช์ที่จัดทำเพื่อการศึกษาและอนุรักษ์เท่านั้น\nแจกจ่ายฟรี ห้ามนำแพตช์หรือเกมที่แพตช์แล้วไปจำหน่าย\nลิขสิทธิ์ตัวละคร ชื่อเกม ภาพ เสียง และเครื่องหมายการค้าทั้งหมดเป็นของเจ้าของสิทธิ์เดิม\nโครงการนี้ไม่ได้รับการรับรองหรือสนับสนุนจากเจ้าของสิทธิ์\nควรสำรองไฟล์เกมต้นฉบับก่อนใช้งาน\n Hack & แปล by kai16\n แจกจ่ายฟรี ห้ามจำหน่าย",
     "source": "https://www.facebook.com/permalink.php?story_fbid=pfbid03732JeBxbwiM1tN7ic6HwbWKPQctbKffwxqkDrcVuHSHmXqFLAvh9HfPEJ6SbGUx1l&id=61593778466354",
-    "downloads": [],
-    "downloadNote": "ยังนำไฟล์บางรายการขึ้น GitHub ไม่สำเร็จ"
+    "downloads": [
+      {
+        "label": "ดาวน์โหลดแพตช์",
+        "href": "https://github.com/aucifer16-netizen/kai16-retro-archive/releases/download/thai-mod-downloads/dy3uny3e6978pii-Captain_Tsubasa_J_Thai_Patcher_by_kai16_v1.0.zip"
+      }
+    ]
   }
 ]

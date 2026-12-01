@@ -4,7 +4,7 @@ MediaFire pages are resolved to their download URLs. Files are streamed to a
 local cache, checked for their expected file signature, and uploaded to the
 repository's release. Re-running resumes from the local manifest.
 """
-import base64, concurrent.futures, hashlib, html, json, os, re, subprocess, threading
+import base64, concurrent.futures, hashlib, html, json, os, re, subprocess, threading, time
 from pathlib import Path
 from urllib.parse import quote, unquote, urlparse
 import requests
@@ -27,7 +27,7 @@ if r.status_code == 404:
 r.raise_for_status()
 release = r.json()
 upload_url = release['upload_url'].split('{')[0]
-asset_response = requests.get(api + f"/releases/{release['id']}/assets", headers=headers, params={'per_page':100}, timeout=30)
+asset_response = requests.get(api + f"/releases/{release['id']}/assets", headers=headers, params={'per_page':100, '_':time.time_ns()}, timeout=30)
 asset_response.raise_for_status()
 assets = {x['name']:x for x in asset_response.json()}
 games = json.loads((ROOT/'games.json').read_text(encoding='utf-8'))

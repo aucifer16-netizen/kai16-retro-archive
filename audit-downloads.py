@@ -1,5 +1,5 @@
 """Check cached download sizes and SHA-256 against MediaFire metadata."""
-import concurrent.futures, hashlib, json
+import concurrent.futures, hashlib, json, time
 from pathlib import Path
 from urllib.parse import urlparse
 import requests
@@ -9,7 +9,7 @@ cache=root/'.release-cache'
 manifest=json.loads((cache/'manifest.json').read_text(encoding='utf-8'))
 release=requests.get('https://api.github.com/repos/aucifer16-netizen/kai16-retro-archive/releases/tags/thai-mod-downloads',headers={'User-Agent':'kai16-archive'},timeout=30)
 release.raise_for_status()
-assets_response=requests.get(f"https://api.github.com/repos/aucifer16-netizen/kai16-retro-archive/releases/{release.json()['id']}/assets",params={'per_page':100},headers={'User-Agent':'kai16-archive'},timeout=30)
+assets_response=requests.get(f"https://api.github.com/repos/aucifer16-netizen/kai16-retro-archive/releases/{release.json()['id']}/assets",params={'per_page':100,'_':str(time.time_ns())},headers={'User-Agent':'kai16-archive','Cache-Control':'no-cache'},timeout=30)
 assets_response.raise_for_status()
 assets={a['name']:a for a in assets_response.json()}
 def audit(pair):
