@@ -1,7 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const games = JSON.parse(readFileSync(new URL('./games.json', import.meta.url), 'utf8'));
-const modFiles = JSON.parse(readFileSync(new URL('./mod-inventory.json', import.meta.url), 'utf8'));
 const facebook = 'https://www.facebook.com/people/แปล-mod-by-kai16/61593778466354/';
 const platforms = [...new Set(games.flatMap(game => game.platforms))].sort((a, b) => a.localeCompare(b, 'th'));
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
@@ -39,27 +38,8 @@ function card(game) {
 <div class="card-bottom"><span class="card-kind">${escape(game.type)}</span><span class="card-open">รายละเอียด</span></div></div></a></article>`;
 }
 
-function normalizedTitle(value) {
-  return value.toLocaleLowerCase('th').replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, '');
-}
-
-function filesForGame(game) {
-  const title = normalizedTitle(game.title);
-  const exact = modFiles.find(entry => normalizedTitle(entry.title) === title);
-  if (exact) return exact;
-  return modFiles.find(entry => {
-    const entryTitle = normalizedTitle(entry.title);
-    return title === entryTitle || title.includes(entryTitle) || entryTitle.includes(title);
-  });
-}
-
 function availableImages(game) {
   return (game.images || []).filter(image => existsSync(new URL(`./dist/media/${image}`, import.meta.url)));
-}
-
-function filesMarkup(entry) {
-  if (!entry) return '';
-  return `<section class="window local-files"><h2>พาธไฟล์ในเครื่อง D:\\mod</h2><p class="local-files-note">พาธนี้อ้างอิงจากเครื่องที่เก็บไฟล์ ผู้เข้าชมเว็บใช้เปิดไฟล์ในเครื่องของผู้ดูแลไม่ได้</p><ul>${entry.files.map(file => `<li><code>${escape(file)}</code></li>`).join('')}</ul></section>`;
 }
 
 function detail(game) {
@@ -90,11 +70,10 @@ ${sources.map((source, index) => `<a class="button" href="${escape(source)}">${e
 ${game.downloadNote ? `<p>${escape(game.downloadNote)}</p>` : ''}
 </div></section></div>
 ${postTexts.map(post => `<section class="window original-post"><h2>${escape(post.label || 'ข้อความโพสต์จาก Facebook')}</h2><div class="post-text">${escape(post.text)}</div>${postImages(post)}</section>`).join('')}
-${filesMarkup(filesForGame(game))}`, '../../', '', '../../index.html');
+`, '../../', '', '../../index.html');
 }
 
 const filters = ['ทั้งหมด', ...platforms].map((platform, index) => `<button type="button" data-platform="${index ? escape(platform) : ''}" aria-pressed="${index === 0}">${escape(platform)}</button>`).join('');
-const inventoryMarkup = `<section class="window inventory"><div class="library-head"><h2>พาธไฟล์เกมใน D:\\mod</h2><p>${modFiles.length} รายการ</p></div><p class="local-files-note">รายการนี้รวบรวมพาธในเครื่องสำหรับใช้อ้างอิงบนเครื่องผู้ดูแลเว็บไซต์ พาธเหล่านี้ไม่ใช่ลิงก์ดาวน์โหลดสำหรับผู้เข้าชม</p><div class="inventory-list">${modFiles.map(entry => `<article><h3>${escape(entry.title)}</h3><p class="platform">${escape(entry.platform)}</p><ul>${entry.files.map(file => `<li><code>${escape(file)}</code></li>`).join('')}</ul></article>`).join('')}</div></section>`;
 
 function featureImage(game) {
   const image = availableImages(game)[0];
@@ -118,7 +97,6 @@ writeFileSync('dist/index.html', page('คลังเกมแปลไทย |
 <div class="filter-group"><span class="controls-label">เลือกเครื่องเกม</span><div class="filters" aria-label="กรองตามแพลตฟอร์ม">${filters}</div></div></aside>
 <div class="catalog-content"><div class="catalog-caption"><span>รายชื่อเกมและบทสรุป</span><span>เรียงตามโพสต์ในเพจ</span></div><div id="game-list" class="grid">${games.map(card).join('')}</div>
 <p id="empty" class="empty" hidden>ไม่พบเกมที่ตรงกับตัวกรอง</p></div></div>
-${inventoryMarkup}
 </section>`, '', '<script src="catalog.js" defer></script>'));
 
 for (const game of games) {
