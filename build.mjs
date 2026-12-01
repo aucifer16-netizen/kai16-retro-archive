@@ -87,6 +87,7 @@ function detail(game) {
 <ul>${game.notes.map(note => `<li>${escape(note)}</li>`).join('')}</ul>
 <div class="actions">${downloads.map((item, index) => `<a class="button ${index === 0 ? 'primary' : ''}" href="${escape(item.href)}">${escape(item.label)}</a>`).join('')}
 ${sources.map((source, index) => `<a class="button" href="${escape(source)}">${escape(game.relatedPosts?.[index - 1]?.label || 'ดูโพสต์ต้นฉบับ')}</a>`).join('')}</div>
+${game.downloadNote ? `<p>${escape(game.downloadNote)}</p>` : ''}
 </div></section></div>
 ${postTexts.map(post => `<section class="window original-post"><h2>${escape(post.label || 'ข้อความโพสต์จาก Facebook')}</h2><div class="post-text">${escape(post.text)}</div>${postImages(post)}</section>`).join('')}
 ${filesMarkup(filesForGame(game))}`, '../../', '', '../../index.html');
