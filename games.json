@@ -1,5 +1,30 @@
 [
   {
+    "id": "winning-eleven-2002",
+    "title": "Winning Eleven 2002",
+    "subtitle": "ภาษาไทย ธีมบอลโลก 2026",
+    "cover": "WINNING ELEVEN 2002",
+    "platforms": [
+      "PlayStation"
+    ],
+    "type": "แพตช์ภาษาไทย",
+    "format": "ตัวติดตั้ง Windows · SLPM-87056",
+    "images": [],
+    "source": "https://www.facebook.com/permalink.php?story_fbid=pfbid0eBUCYxq2yCpKhrFrz4AZTK578za5hDuYAqU8yogkJShHJC6yRqgBbWNEq1CT3Ev1l&id=61593778466354",
+    "description": "แพตช์ภาษาไทยและเสียงพากย์ไทย ธีมฟุตบอลโลก 2026",
+    "notes": [
+      "ใช้เกมต้นฉบับญี่ปุ่น SLPM-87056 แบบ BIN/CUE 9 แทร็ก"
+    ],
+    "credit": "kai16 / AjPed",
+    "postText": "แจกฟรี! Winning Eleven 2002 ภาษาไทย ธีมบอลโลก 2026\nพา Winning Eleven ยุค PS1 กลับมาลงสนามอีกครั้ง ในบรรยากาศบอลโลก 2026 พร้อมเมนู ชื่อนักเตะ และเสียงพากย์ภาษาไทย\n• เลือกเล่นได้ 48 ทีมชาติที่ผ่านเข้ารอบบอลโลก 2026 พร้อมธงชาติและชุดนักเตะสนามเหย้า–เยือน\n• อัปเดตรายชื่อ เบอร์เสื้อ ส่วนสูง และอายุของนักเตะ 1,104 คน\n• ปรับทรงผมและรายละเอียดรูปลักษณ์ของนักเตะ 100 คน เช่น เอ็มบัปเป้ เมสซี โรนัลโด ยามาล และฮาลันด์\n• เปลี่ยนหน้าไตเติลกับอินโทรใหม่ ใช้เพลง Goals และภาพแทรกจากโปรตุเกสพบสเปน\nวิธีติดตั้ง\n1. เตรียมแผ่นเกมรุ่นญี่ปุ่น SLPM-87056 แบบ ZIP หรือ BIN/CUE แยก 9 แทร็ก\n2. เปิด WE2002_WC2026_Thai_Patcher.exe เลือกต้นฉบับและโฟลเดอร์ปลายทาง แล้วกดติดตั้ง\n3. เปิด WE2002 WC2026.cue จากโฟลเดอร์ที่ได้ด้วย DuckStation หรืออีมูเลเตอร์ PS1\nดาวน์โหลดแพตช์\naHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL2E2cTNydWt5eHR6ZnoyMC9XRTIwMDJfV0MyMDI2X1RoYWlfUGF0Y2hlci5leGUvZmlsZQ==\nภาพในโพสต์แคปจากเกมจริง\nม็อดแฟนเมดโดย kai16 / AjPed แจกฟรี ห้ามจำหน่าย ผู้เล่นใช้ไฟล์เกมต้นฉบับของตนเอง\nเจอข้อความล้นหรือคำแปลผิด แจ้งชื่อหน้าเมนูหรือแนบภาพในคอมเมนต์ได้เลยครับ\n#WinningEleven2002 #บอลโลก2026 #เกมแปลไทย #PS1 #kai16 #AjPed",
+    "downloads": [
+      {
+        "label": "ดาวน์โหลดแพตช์",
+        "href": "https://www.mediafire.com/file/a6q3rukyxtzfz20/WE2002_WC2026_Thai_Patcher.exe/file"
+      }
+    ]
+  },
+  {
     "id": "the-note",
     "title": "The Note",
     "subtitle": "บันทึกที่ไม่ถูกเปิดเผย",
