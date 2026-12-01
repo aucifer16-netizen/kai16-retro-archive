@@ -21,9 +21,9 @@ function page(title, content, base = '', script = '', home = base || './') {
 <body>
 <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
 <header class="top"><div class="wrap topline">
-<a class="brand" href="${home}"><b aria-hidden="true">K</b><span>KAI16<span class="dim">.ARCHIVE</span></span></a>
-<nav aria-label="เมนูหลัก"><a href="${home}">คลังเกม</a><a href="${facebook}">Facebook</a></nav>
-</div></header>
+<a class="brand" href="${home}"><b aria-hidden="true">K</b><span><strong>แปล MOD</strong><small>BY KAI16 <i>•</i> GAME ARCHIVE</small></span></a>
+<div class="header-side"><span class="header-caption">คลังเกมภาษาไทย <b>ตั้งแต่ยุค 8-BIT ถึงปัจจุบัน</b></span><nav aria-label="เมนูหลัก"><a href="${home}">หน้าแรก</a><a href="${facebook}">เพจ Facebook</a></nav></div>
+</div><div class="top-rule"><div class="wrap">ยินดีต้อนรับสู่คลังเกมแปลไทย <span>✦</span> แพตช์ภาษาไทย <span>✦</span> บทสรุปเกม <span>✦</span> เสียงพากย์ไทย</div></div></header>
 <main class="wrap" id="main">${content}</main>
 <footer class="wrap footer"><a href="${facebook}">แปล mod by kai16</a><span>คลังแพตช์และคู่มือเกมภาษาไทย</span></footer>
 ${script}</body></html>`;
@@ -33,10 +33,10 @@ function card(game) {
   const images = availableImages(game);
   return `<article class="card" data-platforms="${escape(game.platforms.join(';'))}" data-search="${escape([game.title, game.subtitle, game.type, ...game.platforms, game.postText].join(' '))}">
 <a class="card-link" href="games/${game.id}/">
-<div class="card-image ${game.id}">${images[0] ? `<img src="media/${images[0]}" alt="" loading="lazy">` : `<div class="cover-placeholder"><strong>${escape(game.cover || game.title)}</strong><small>${escape(game.platforms[0])}</small></div>`}<span>${escape(game.type)}</span></div>
+<div class="card-image ${game.id}">${images[0] ? `<img src="media/${images[0]}" alt="" loading="lazy">` : `<div class="cover-placeholder"><strong>${escape(game.cover || game.title)}</strong><small>${escape(game.platforms[0])}</small></div>`}</div>
 <div class="card-body"><p class="platform">${game.platforms.map(escape).join(' / ')}</p>
 <h3>${escape(game.title)}</h3><p class="subtitle">${escape(game.subtitle)}</p>
-<span class="card-open">ดูรายละเอียด</span></div></a></article>`;
+<div class="card-bottom"><span class="card-kind">${escape(game.type)}</span><span class="card-open">รายละเอียด</span></div></div></a></article>`;
 }
 
 function normalizedTitle(value) {
@@ -98,15 +98,16 @@ const inventoryMarkup = `<section class="window inventory"><div class="library-h
 
 writeFileSync('dist/index.html', page('คลังเกมแปลไทย | KAI16.ARCHIVE', `
 <section class="console">
-<div class="console-label"><span>RETRO GAME ARCHIVE</span><span>ภาษาไทย / TH</span></div>
-<div class="screen"><div class="screen-copy"><p class="prompt">KAI16 / GAME LIBRARY</p>
-<h1>คลังเกมแปลไทย</h1><p class="tagline">แพตช์และคู่มือเกมภาษาไทย จากเพจแปล mod by kai16</p></div>
-<div class="cartridge" aria-hidden="true"><i></i><span>KAI<span>16</span></span><b>THAI MOD</b></div></div>
+<div class="console-label"><span>THE GAME COLLECTION</span><span>ภาษาไทย / TH</span></div>
+<div class="screen"><div class="screen-copy"><p class="prompt">✦ ย้อนวันวานไปด้วยกัน ✦</p>
+<h1>คลังเกม<span>แปลไทย</span></h1><p class="tagline">รวมแพตช์ภาษาไทย เสียงพากย์ และบทสรุปเกม<br>จากเพจแปล mod by kai16</p><a class="hero-link" href="#library-title">เปิดคลังเกม</a></div>
+<div class="hero-art" aria-hidden="true"><div class="hero-art-label">SELECT YOUR GAME</div><div class="hero-art-frame"><img src="media/${availableImages(games[0])[0]}" alt=""></div><div class="hero-art-foot"><span>READY TO PLAY</span><span>▶ 1 PLAYER</span></div></div></div>
+<div class="console-bottom"><span>เกมเก่า เรื่องราวใหม่ ในภาษาไทย</span><span>PRESS START &nbsp; ● ● ●</span></div>
 </section>
 <section class="library" aria-labelledby="library-title">
-<div class="library-head"><h2 id="library-title">รายการเกม</h2><p id="result-count" aria-live="polite">${games.length} เกม</p></div>
-<div class="controls"><div class="filters" aria-label="กรองตามแพลตฟอร์ม">${filters}</div>
-<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="ค้นหาชื่อเกม" aria-label="ค้นหาชื่อเกม"></label></div>
+<div class="library-head"><div><p class="section-kicker">GAME LIBRARY / สารบัญเกม</p><h2 id="library-title">เลือกเกมที่อยากเล่น</h2></div><p id="result-count" aria-live="polite">${games.length} เกม</p></div>
+<div class="controls"><div class="filter-group"><span class="controls-label">เลือกเครื่องเกม</span><div class="filters" aria-label="กรองตามแพลตฟอร์ม">${filters}</div></div>
+<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="ค้นหาชื่อเกม..." aria-label="ค้นหาชื่อเกม"></label></div>
 <div id="game-list" class="grid">${games.map(card).join('')}</div>
 <p id="empty" class="empty" hidden>ไม่พบเกมที่ตรงกับตัวกรอง</p>
 ${inventoryMarkup}
