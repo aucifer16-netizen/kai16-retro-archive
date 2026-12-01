@@ -82,7 +82,7 @@ await mkdir('dist/media/facebook-import', {recursive:true});
 const ordered = [];
 const timeline = [];
 for (const post of posts) {
-  const rule = rules.find(r => r.test.test(post.text));
+  const rule = rules.find(r => r.test.test(post.text.replace(/\s+/g, ' ')));
   if (!rule || (!rule.related && ordered.includes(rule.id))) continue;
   if (!timeline.includes(rule.id)) timeline.push(rule.id);
   let game = games.find(g => g.id === rule.id);

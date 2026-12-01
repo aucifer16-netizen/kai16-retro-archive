@@ -45,6 +45,8 @@ function normalizedTitle(value) {
 
 function filesForGame(game) {
   const title = normalizedTitle(game.title);
+  const exact = modFiles.find(entry => normalizedTitle(entry.title) === title);
+  if (exact) return exact;
   return modFiles.find(entry => {
     const entryTitle = normalizedTitle(entry.title);
     return title === entryTitle || title.includes(entryTitle) || entryTitle.includes(title);
